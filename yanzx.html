@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rasge62 - Vercel Deployer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Black+Ops+One&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #00aaff;
+            --dark-blue: #001a33;
+            --accent-glow: #00f2ff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(rgba(0, 26, 51, 0.8), rgba(0, 26, 51, 0.8)), 
+                        url('https://images.alphacoders.com/132/1327610.jpeg'); /* Background JJK */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: rgba(0, 20, 40, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid var(--primary-blue);
+            box-shadow: 0 0 20px var(--primary-blue);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Black Ops One', cursive;
+            font-size: 3rem;
+            color: var(--accent-glow);
+            text-shadow: 3px 3px #000;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 0.8rem;
+            margin-bottom: 25px;
+            color: #ccc;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label { display: block; margin-bottom: 5px; color: var(--primary-blue); }
+
+        input[type="text"], input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--primary-blue);
+            color: white;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .btn-deploy {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-blue);
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+        }
+
+        .btn-deploy:hover {
+            background: var(--accent-glow);
+            box-shadow: 0 0 15px var(--accent-glow);
+            color: black;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 10px;
+            display: none;
+            border: 1px dashed var(--accent-glow);
+            background: rgba(0, 242, 255, 0.1);
+        }
+
+        .link-active { color: var(--accent-glow); text-decoration: none; font-weight: bold; }
+
+        .features {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+
+        .badge {
+            background: #0044cc;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Rasge62</h1>
+    <div class="subtitle">AUTOMATIC DEPLOYMENT SYSTEM</div>
+
+    <div class="input-group">
+        <label>Nama Web (Project Name)</label>
+        <input type="text" id="webName" placeholder="contoh: waynez-wel">
+    </div>
+
+    <div class="input-group">
+        <label>Pilih File Web (ZIP/HTML)</label>
+        <input type="file" id="fileInput">
+    </div>
+
+    <button class="btn-deploy" onclick="startDeploy()">Upload to Vercel</button>
+
+    <div id="result">
+        🚀 Deployment Berhasil!<br>
+        <a id="vercelLink" class="link-active" href="#" target="_blank"></a>
+    </div>
+
+    <div class="features">
+        <p><span class="badge">Vitur</span> Hosting Gratis & Deploy Free</p>
+        <p>Bisa Deploy Sepuasnya - Gratis 100%</p>
+        <p style="color: var(--accent-glow);">Status: Web Vitur Active ✅</p>
+    </div>
+</div>
+
+<script>
+    function startDeploy() {
+        const name = document.getElementById('webName').value;
+        const file = document.getElementById('fileInput').value;
+        const resultDiv = document.getElementById('result');
+        const link = document.getElementById('vercelLink');
+
+        if(name === "" || file === "") {
+            alert("Harap isi nama web dan pilih file!");
+            return;
+        }
+
+        // Simulasi proses upload
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = "Processing Deployment...";
+
+        setTimeout(() => {
+            const finalLink = `https://${name}.vercel.app`;
+            resultDiv.innerHTML = `🚀 Deployment Berhasil!<br><a href="${finalLink}" class="link-active" target="_blank">${finalLink}</a>`;
+            link.innerText = finalLink;
+            link.href = finalLink;
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
